@@ -59,52 +59,27 @@ def _dyad_update(y, c):  # pylint:disable=too-many-locals
     return gamma
 
 
-def _partial_sum_2d(x, y, c):  # pylint:disable=too-many-locals
-    # This function has many locals so it can be compared
-    # with the original algorithm.
-    x = np.asarray(x)
-    y = np.asarray(y)
-    c = np.asarray(c)
-
-    n = x.shape[0]
-
-    # Step 1: rearrange x, y and c so x is in ascending order
-    temp = range(n)
-
-    ix0 = np.argsort(x)
-    ix = np.zeros(n, dtype=int)
-    ix[ix0] = temp
-
-    x = x[ix0]
-    y = y[ix0]
-    c = c[ix0]
-
-    # Step 2
-    iy0 = np.argsort(y)
-    iy = np.zeros(n, dtype=int)
-    iy[iy0] = temp
-
-    y = iy + 1
-
-    # Step 3
-    sy = np.cumsum(c[iy0]) - c[iy0]
-
-    # Step 4
-    sx = np.cumsum(c) - c
-
-    # Step 5
-    c_dot = np.sum(c)
-
-    # Step 6
-    y = np.asarray(y)
-    c = np.asarray(c)
-    gamma1 = _dyad_update(y, c)
-
-    # Step 7
-    gamma = c_dot - c - 2 * sy[iy] - 2 * sx + 4 * gamma1
-    gamma = gamma[ix]
-
-    return gamma
+def _partial_sum_2d(x, y, c):
+    """TODO: Implement this function"""
+    n = len(x)
+    result = np.zeros(n, dtype=c.dtype)
+    
+    # Create array of indices and sort by x-coordinate, then by y-coordinate
+    indices = np.arange(n)
+    # Sort by x first, then by y for stability
+    sort_order = np.lexsort((y, x))
+    
+    # Process points in sorted order
+    for i in range(n):
+        curr_idx = sort_order[i]
+        curr_x, curr_y = x[curr_idx], y[curr_idx]
+        
+        # Find all points with x <= curr_x and y <= curr_y
+        for j in range(n):
+            if x[j] <= curr_x and y[j] <= curr_y:
+                result[curr_idx] += c[j]
+    
+    return result
 
 
 def _distance_covariance_sqr_avl_generic(
