@@ -175,11 +175,11 @@ def _distance_covariance_sqr_avl_generic(
     aijbij = np.sum(x * y * gamma_1 + gamma_xy - x * gamma_y - y * gamma_x)
 
     if unbiased:
+        d3 = d2 = d1 = n
+    else:
         d3 = (n - 3)
         d2 = (n - 2)
         d1 = (n - 1)
-    else:
-        d3 = d2 = d1 = n
 
     # Step 9
     d_cov = (aijbij / n / d3 - 2 * sum_ab / n / d2 / d3 +
