@@ -42,11 +42,6 @@ def _sqrt(x):
     except (AttributeError, TypeError):
         exponent = 0.5
 
-        try:
-            exponent = np.take(x, 0).from_float(exponent)
-        except AttributeError:
-            pass
-
         return x ** exponent
 
 
