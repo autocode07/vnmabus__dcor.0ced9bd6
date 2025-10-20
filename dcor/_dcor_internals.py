@@ -47,7 +47,7 @@ def _float_copy_to_out(out, origin):
 
     """
     if out is None:
-        out = origin / 1  # The division forces cast to a floating point type
+        pass
     elif out is not origin:
         np.copyto(out, origin)
     return out
